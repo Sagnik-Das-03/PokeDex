@@ -49,7 +49,6 @@ fun PokemonBaseStats(
                 modifier = Modifier.height(8.dp)
             )
         }
-        PokemonAbilitySection(pokemon)
     }
 }
 

@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,10 +17,22 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.DockedSearchBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarColors
+import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,9 +43,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
@@ -81,14 +99,23 @@ fun PokemonListScreen(
 
     var query by remember { mutableStateOf("") }
 
-    Scaffold (
+    Scaffold(
         topBar = {
-            if (!progressAnimPlayed && !isLoading){
-                Column {
+            if (!progressAnimPlayed && !isLoading) {
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .height((screenHeight * 0.3).dp)
+                        .padding(horizontal = 8.dp)
+                ) {
                     Box(
-                        modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(20.dp)
+                            .scale(0.7f)
+                            .fillMaxWidth(),
                         contentAlignment = Alignment.Center
-                    ){
+                    ) {
 
                         Image(
                             painter = painterResource(id = R.drawable.pokeball),
@@ -99,20 +126,52 @@ fun PokemonListScreen(
                             contentDescription = "pokemon_logo"
                         )
                     }
-                    SearchBar(
-                        modifier = Modifier.height((screenHeight*0.08).dp),
+                    DockedSearchBar(
+                        modifier = Modifier.padding(horizontal = 12.dp).fillMaxWidth(),
+                        shape = SearchBarDefaults.dockedShape,
+                        colors = SearchBarDefaults.colors(),
+                        tonalElevation = 8.dp,
+                        placeholder = {
+                            Text(
+                                text = "Search",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Outlined.Search,
+                                contentDescription = "Search"
+                            )
+                        },
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                query = ""
+                                viewModel.searchPokemonList(query)
+                            }
+                            )
+                            {
+                                Icon(
+                                    imageVector = Icons.Outlined.Clear,
+                                    contentDescription = "Clear"
+                                )
+                            }
+                        },
                         query = query,
-                        onQueryChange = { query = it },
-                        onSearch = { viewModel.searchPokemonList(query = query) },
+                        onQueryChange = {
+                            query = it
+                            viewModel.searchPokemonList(query = query)
+                        },
+                        onSearch = { },
                         active = true,
                         content = {},
                         onActiveChange = {}
                     )
+                    Spacer(modifier = Modifier.height(32.dp))
                 }
             }
         }
     ) { paddingValues ->
-        if (progressAnimPlayed){
+        if (progressAnimPlayed) {
             LoadingScreen(paddingValues, screenHeight, curProgress, loadingColor)
         } else {
             LazyVerticalGrid(

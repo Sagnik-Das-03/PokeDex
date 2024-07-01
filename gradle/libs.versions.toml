@@ -37,6 +37,7 @@ nav-destination = { group = "io.github.raamcosta.compose-destinations", name = "
 nav-ksp = {group = "io.github.raamcosta.compose-destinations", name = "ksp", version.ref= "navDestinations" }
 koin = {group = "io.insert-koin", name = "koin-androidx-compose", version.ref= "koin"}
 coil = {group = "io.coil-kt", name = "coil-compose", version.ref = "coilVersion"}
+coil-svg = { group = "io.coil-kt", name = "coil-svg", version.ref = "coilVersion"}
 timber = {group = "com.jakewharton.timber", name = "timber", version.ref = "timber"}
 retrofit = {group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit"}
 retrofit-gson = {group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit"}

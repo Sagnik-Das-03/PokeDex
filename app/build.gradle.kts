@@ -71,6 +71,7 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.nav.destination)
     implementation(libs.coil)
+    implementation(libs.coil.svg)
     ksp(libs.nav.ksp)
     implementation(libs.koin)
     implementation(libs.retrofit)
