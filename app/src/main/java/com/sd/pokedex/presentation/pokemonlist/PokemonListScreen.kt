@@ -56,6 +56,7 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootNavGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import com.sd.pokedex.R
+import com.sd.pokedex.presentation.pokemonlist.components.ErrorScreen
 import com.sd.pokedex.presentation.pokemonlist.components.LoadingScreen
 import com.sd.pokedex.presentation.pokemonlist.components.PokemonListItem
 import org.koin.java.KoinJavaComponent
@@ -73,6 +74,7 @@ fun PokemonListScreen(
     val defaultDominantColor = MaterialTheme.colorScheme.surface
     val endReached by viewModel.endReached.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
+    val isError by viewModel.loadError.collectAsState()
     val isSearching by viewModel.isSearching.collectAsState()
     var progressAnimPlayed by rememberSaveable { mutableStateOf(false) }
     val curProgress by animateFloatAsState(
@@ -101,7 +103,7 @@ fun PokemonListScreen(
 
     Scaffold(
         topBar = {
-            if (!progressAnimPlayed && !isLoading) {
+            if (!progressAnimPlayed && !isLoading && isError == "") {
                 Column(
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -127,7 +129,9 @@ fun PokemonListScreen(
                         )
                     }
                     DockedSearchBar(
-                        modifier = Modifier.padding(horizontal = 12.dp).fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(horizontal = 12.dp)
+                            .fillMaxWidth(),
                         shape = SearchBarDefaults.dockedShape,
                         colors = SearchBarDefaults.colors(),
                         tonalElevation = 8.dp,
@@ -173,7 +177,10 @@ fun PokemonListScreen(
     ) { paddingValues ->
         if (progressAnimPlayed) {
             LoadingScreen(paddingValues, screenHeight, curProgress, loadingColor)
-        } else {
+        } else if (isError != "") {
+            ErrorScreen(message = isError)
+        }
+        else {
             LazyVerticalGrid(
                 state = LazyGridState(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),

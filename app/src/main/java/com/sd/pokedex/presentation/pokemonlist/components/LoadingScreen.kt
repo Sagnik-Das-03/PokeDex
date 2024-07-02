@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -53,6 +54,16 @@ fun LoadingScreen(
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.scrim),
             contentAlignment = Alignment.BottomCenter,){
+            Image(
+                painter = painterResource(id = R.drawable.pokeball),
+                contentDescription = "Loading Image",
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .aspectRatio(1f)
+                    .offset(x = (-screenHeight*0.25).dp, y = (-screenHeight*0.05).dp)
+                    .padding(28.dp),
+            )
             Image(
                 painter = painterResource(id = R.drawable.charlizard),
                 contentDescription = "Loading Image",
@@ -107,10 +118,10 @@ fun LoadingScreen(
                             Text(
                                 text = "Loading",
                                 textAlign = TextAlign.Center,
-                                style = MaterialTheme.typography.titleMedium
+                                style = MaterialTheme.typography.titleLarge
                                     .copy(fontWeight = FontWeight.ExtraBold,
                                         fontStyle = FontStyle.Italic),
-                                color = loadingColor)
+                                color = Color.White)
                             Spacer(modifier = Modifier.height(32.dp))
                         }
                     }
