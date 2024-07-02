@@ -85,6 +85,8 @@ fun PokemonDetailScreen(
 
         PokemonDetailStateWrapper(
             pokemon = pokemon,
+            dominantColor = dominantColor,
+            pokemonName = pokemonName,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
@@ -115,7 +117,7 @@ fun PokemonDetailScreen(
             if(pokemon is Resource.Success) {
                 pokemon.data?.sprites?.let {
                     AsyncImage(
-                        model = it.front_default,
+                        model = it.other.home.front_default,
                         contentDescription = pokemon.data!!.name,
                         modifier = Modifier
                             .size(pokemonImageSize)

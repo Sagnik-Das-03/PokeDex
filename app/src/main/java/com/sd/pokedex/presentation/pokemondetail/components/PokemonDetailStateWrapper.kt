@@ -16,6 +16,8 @@ import com.sd.pokedex.util.Resource
 
 @Composable
 fun PokemonDetailStateWrapper(
+    pokemonName : String,
+    dominantColor: Int,
     pokemon: Resource<Pokemon>,
     modifier: Modifier = Modifier,
     loadingModifier: Modifier = Modifier
@@ -40,7 +42,7 @@ fun PokemonDetailStateWrapper(
         }
         is Resource.Loading -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center){
-                LoadingDetailsScreen(screenHeight = screenheight)
+                LoadingDetailsScreen(screenHeight = screenheight, pokemomName = pokemonName, dominantColor= dominantColor)
             }
         }
     }

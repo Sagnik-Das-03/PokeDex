@@ -32,14 +32,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sd.pokedex.R
+import com.sd.pokedex.util.images
+import java.util.Locale
 
 @Composable
-fun LoadingDetailsScreen(screenHeight: Int) {
+fun LoadingDetailsScreen(screenHeight: Int, pokemomName: String, dominantColor: Int) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -47,10 +50,12 @@ fun LoadingDetailsScreen(screenHeight: Int) {
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.scrim)
     ) {
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .background(color = MaterialTheme.colorScheme.scrim),
-            contentAlignment = Alignment.BottomCenter,){
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = MaterialTheme.colorScheme.scrim),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
             Image(
                 painter = painterResource(id = R.drawable.pokeball2),
                 contentDescription = "Loading Image",
@@ -62,7 +67,7 @@ fun LoadingDetailsScreen(screenHeight: Int) {
                     .padding(28.dp),
             )
             Image(
-                painter = painterResource(id = R.drawable.pikachu),
+                painter = painterResource(id = images.random()),
                 contentDescription = "Loading Image",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
@@ -70,9 +75,10 @@ fun LoadingDetailsScreen(screenHeight: Int) {
                     .offset(x = (0).dp, y = (-30).dp)
                     .padding(28.dp),
             )
-            Column(modifier = Modifier
-                .fillMaxSize()
-                .padding(top = (50).dp),
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = (50).dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
@@ -91,19 +97,39 @@ fun LoadingDetailsScreen(screenHeight: Int) {
                         .padding(vertical = 28.dp, horizontal = 64.dp)
                 ) {
                     Spacer(modifier = Modifier.height(16.dp))
-                    Box(modifier = Modifier,
-                        contentAlignment = Alignment.Center){
+                    Box(
+                        modifier = Modifier,
+                        contentAlignment = Alignment.Center
+                    ) {
                         Column(
                             verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
-                                text = "Loading...",
+                                text = pokemomName.replaceFirstChar {
+                                    if (it.isLowerCase()) it.titlecase(
+                                        Locale.getDefault()
+                                    ) else it.toString()
+                                },
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.headlineLarge
-                                    .copy(fontWeight = FontWeight.ExtraBold,
-                                        fontStyle = FontStyle.Italic),
-                                color = Color.White)
+                                    .copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontStyle = FontStyle.Italic
+                                    ),
+                                color = Color(color = dominantColor)
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "Loading...",
+                                textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.headlineSmall
+                                    .copy(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontStyle = FontStyle.Italic
+                                    ),
+                                color = Color.White
+                            )
                         }
                     }
                 }

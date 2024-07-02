@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -40,7 +41,8 @@ fun LoadingScreen(
     paddingValues: PaddingValues,
     screenHeight: Int,
     curProgress: Float,
-    loadingColor:Color
+    loadingColor:Color,
+    drawable: Int
 ) {
     Column(
         verticalArrangement = Arrangement.Center,
@@ -61,17 +63,18 @@ fun LoadingScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .aspectRatio(1f)
-                    .offset(x = (-screenHeight*0.25).dp, y = (-screenHeight*0.05).dp)
+                    .offset(x = (-screenHeight * 0.25).dp, y = (-screenHeight * 0.05).dp)
                     .padding(28.dp),
             )
             Image(
-                painter = painterResource(id = R.drawable.charlizard),
+                painter = painterResource(id = drawable),
                 contentDescription = "Loading Image",
-                contentScale = ContentScale.FillBounds,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
-                    .offset(x = (80).dp, y = (-180).dp)
-                    .padding(28.dp),
+                    .aspectRatio(1f)
+                    .scale(1f)
+                    .padding(bottom = 32.dp),
             )
             Column(modifier = Modifier
                 .fillMaxSize()

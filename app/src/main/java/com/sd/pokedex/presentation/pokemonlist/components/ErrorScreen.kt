@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sd.pokedex.R
+import com.sd.pokedex.util.images
 
 @Composable
 fun ErrorScreen(message: String){
@@ -52,7 +53,7 @@ fun ErrorScreen(message: String){
                     .padding(28.dp),
             )
             Image(
-                painter = painterResource(id = R.drawable.balbasaur),
+                painter = painterResource(id = images.random()),
                 contentDescription = "Loading Image",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

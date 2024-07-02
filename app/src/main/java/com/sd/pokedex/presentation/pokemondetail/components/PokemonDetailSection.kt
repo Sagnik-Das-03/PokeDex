@@ -50,5 +50,6 @@ fun PokemonDetailSection(
         PokemonBaseStats(pokemon = pokemon)
         PokemonAbilitySection(pokemon)
         PokemonMoveSection(pokemon = pokemon)
+        PokemonImageSection(pokemon = pokemon)
     }
 }
