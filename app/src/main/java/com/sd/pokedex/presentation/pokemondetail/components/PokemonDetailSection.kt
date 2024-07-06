@@ -48,8 +48,8 @@ fun PokemonDetailSection(
             pokemonHeight = pokemon.height
         )
         PokemonBaseStats(pokemon = pokemon)
+        PokemonImageSection(pokemon = pokemon)
         PokemonAbilitySection(pokemon)
         PokemonMoveSection(pokemon = pokemon)
-        PokemonImageSection(pokemon = pokemon)
     }
 }
