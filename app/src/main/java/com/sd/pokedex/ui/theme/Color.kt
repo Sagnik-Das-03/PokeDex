@@ -2,15 +2,15 @@ package com.sd.pokedex.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val LightBlue = Color(0xFFBAC7FF)
+val LightBlue = Color(0xFFE8EEFF)
 val lightGrey = Color(0xFFAAAAAA)
 
-val HPColor = Color(0xFFF5FF00)
-val AtkColor = Color(1f, 0f, 0f, 0.66f)
-val DefColor = Color(0f, 0f, 1f, 0.44f)
-val SpAtkColor = Color(0.671f, 0f, 1f, 0.57f)
-val SpDefColor = Color(1f, 0f, 0.8f, 0.7f)
-val SpdColor = Color(0f, 1f, 0.063f, 0.55f)
+val HPColor = Color(0xFF7BD389)
+val AtkColor = Color(0xFFF58E6B)
+val DefColor = Color(0xFF6FA8F7)
+val SpAtkColor = Color(0xFFB794F6)
+val SpDefColor = Color(0xFFF088B6)
+val SpdColor = Color(0xFFFFCB05)
 
 val TypeNormal = Color(0xFFA8A77A)
 val TypeFire = Color(0xFFEE8130)

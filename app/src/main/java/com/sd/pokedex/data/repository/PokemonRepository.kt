@@ -16,7 +16,10 @@ class PokemonRepository(
         val response = try {
             api.getPokemonList(limit, offset)
         }catch (e : Exception) {
-            return Resource.Error("An unknown error occurred")
+            return Resource.Error(
+                if(e.javaClass.canonicalName.isNullOrBlank()) ""
+                else e.javaClass.canonicalName
+            )
         }
         return Resource.Success(response)
     }
@@ -26,7 +29,10 @@ class PokemonRepository(
             api.getPokemonInfo(pokemonName)
         }catch (e : Exception) {
             Timber.tag("PokeInfo").i(e)
-            return Resource.Error("${e}")
+            return Resource.Error(
+                if(e.javaClass.canonicalName.isNullOrBlank()) ""
+                else e.javaClass.canonicalName
+            )
         }
         return Resource.Success(response)
     }
