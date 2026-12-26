@@ -32,9 +32,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import com.sd.pokedex.R
+import com.sd.pokedex.data.repository.PokemonRepository
 import com.sd.pokedex.presentation.destinations.PokemonListScreenDestination
 
 import com.sd.pokedex.util.Resource
@@ -61,7 +63,8 @@ fun PokemonDetailScreen(
 ) {
     val topPadding: Dp = 20.dp
     val pokemonImageSize: Dp = 200.dp
-    val viewModel by KoinJavaComponent.inject<PokemonDetailViewModel>(PokemonDetailViewModel::class.java)
+    // Kept for as long as the screen is open, so redraws don't download everything again
+    val viewModel = viewModel { PokemonDetailViewModel(KoinJavaComponent.get(PokemonRepository::class.java)) }
     val pokemon by produceState<Resource<Pokemon>>(initialValue = Resource.Loading()) {
         value = viewModel.getPokemonInfo(pokemonName.lowercase())
     }

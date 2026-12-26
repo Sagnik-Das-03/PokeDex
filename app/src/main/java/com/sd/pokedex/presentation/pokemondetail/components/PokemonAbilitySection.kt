@@ -51,7 +51,7 @@ fun AbilityGrid(abilities: List<Ability>) {
                         modifier = Modifier
 
                             .background(
-                                color = MaterialTheme.colorScheme.scrim.copy(0.2f),
+                                color = MaterialTheme.colorScheme.scrim,
                                 shape = RoundedCornerShape(8.dp)
                             )
                             .padding(4.dp)
@@ -59,7 +59,7 @@ fun AbilityGrid(abilities: List<Ability>) {
                         Text(
                             text = ability.ability.name,
                             style = MaterialTheme.typography.labelLarge,
-                            color = Color.Black,
+                            color = Color.White,
                             modifier = Modifier
                                 .padding(4.dp)
                         )

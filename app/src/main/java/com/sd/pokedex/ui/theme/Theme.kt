@@ -17,15 +17,15 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorPalette = darkColorScheme(
-    primary = Color.Yellow,
-    background = Color(0xFF101010),
+    primary = Color(0xFFFFCB05),
+    background = Color(0xFF0E1426),
     onBackground = Color.White,
-    surface = Color(0xFF303030),
+    surface = Color(0xFF1C2540),
     onSurface = Color.White
 )
 
 private val LightColorPalette = lightColorScheme(
-    primary = Color.Blue,
+    primary = Color(0xFF2A5CAA),
     background = LightBlue,
     onBackground = Color.Black,
     surface = Color.White,

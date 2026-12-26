@@ -117,14 +117,14 @@ fun PokemonListItem(
                     fontWeight = FontWeight.Bold
                 ),
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.secondary,
+                color = Color.Black,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth())
             Text(text = "#${pokedexEntry.number}",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold
                 ),
-                color = MaterialTheme.colorScheme.secondary,
+                color = Color.Black,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
